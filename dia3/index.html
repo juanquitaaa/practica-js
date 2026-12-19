@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Día 3</title>
     <script src="app.js" defer></script>
+    <style>
+    .oculto { display: none; }
+    .oscuro { background: #222; color: white; }
+    </style>
 </head>
 
 <body>
@@ -13,13 +17,11 @@
     <p id="mensaje" > Esta es mi primera página </p>
     <button type="button" id="boton"> Haz clic </button>
 
-    <ul>
+    <ul id="lista-juegos">
         <li class="juego"> Life is Strange 2</li>
-        <li class="juego"> The Binding of Isaac Repentace+ </li>
+        <li class="juego"> The Binding of Isaac Repentance+ </li>
         <li class="juego"> League of Legends </li>
     </ul>
-
-    <p id="eco"></p>
 
     <input
     type="text"
@@ -27,11 +29,16 @@
     placeholder="Escribe algo"
     /> 
 
+    <p id="eco"></p>
+
     <h2>Contador</h2>
     <p id="contador">0</p>
     <p id="aviso"></p>
     <button type="button" id="restar">−</button>
     <button type="button" id="sumar">+</button>
+
+    <button type="button" id="toggle-lista">Ocultar juegos</button>
+    <button type="button" id="modo-oscuro">Modo oscuro</button>
 
 </body>
 </html>

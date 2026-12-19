@@ -14,6 +14,10 @@ const aviso = document.querySelector("#aviso");
 const entrada = document.querySelector("#entrada");
 const eco = document.querySelector("#eco");
 
+const listaJuegos = document.querySelector("#lista-juegos");
+const botonToggleLista = document.querySelector("#toggle-lista");
+const modoOscuro = document.querySelector("#modo-oscuro");
+
 // ===== Estado =====
 let cuenta = 0;
 
@@ -56,11 +60,26 @@ function mostrarTextoEscrito() {
   }
 }
 
+function ocultarJuegos(){
+  const estaOculta = listaJuegos.classList.toggle("oculto");
+  if(estaOculta){
+    botonToggleLista.textContent = "Mostrar juegos";
+  } else {
+    botonToggleLista.textContent = "Ocultar juegos";
+  }
+}
+
+function setModoOscuro(){
+  document.body.classList.toggle("oscuro");
+}
+
 // ===== Eventos =====
 botonMensaje.addEventListener("click", mostrarMensajeClic);
 botonSumar.addEventListener("click", sumar);
 botonRestar.addEventListener("click", restar);
 entrada.addEventListener("input", mostrarTextoEscrito);
+botonToggleLista.addEventListener("click", ocultarJuegos);
+modoOscuro.addEventListener("click", setModoOscuro);
 
 /*
 // ===== BUSCAR UN ELEMENTO =====
