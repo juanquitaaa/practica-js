@@ -9,17 +9,21 @@
 
     <h1> Mis tareas </h1>
     
-    <label for="nueva-tarea">Nueva tarea:</label>
+    <form id="form-tarea"> 
+        <label for="nueva-tarea">Nueva tarea:</label>
 
-    <p id="aviso"></p>
+        <input 
+        id="nueva-tarea"
+        placeholder="Qué nueva tarea tienes?"
+        type="text"
+        required
+        />
 
-    <input 
-    id="nueva-tarea"
-    placeholder="Qué nueva tarea tienes?"
-    type="text"
-    />
-    
-    <button type="button" id="agregar"> Agregar </button>
+        <p id="aviso"></p>
+        
+        <button type="submit" id="agregar"> Agregar </button>
+    </form>
+
     <button type="button" id="borrar"> Borrar todo </button>
 
     <ul id="lista-tareas"></ul>

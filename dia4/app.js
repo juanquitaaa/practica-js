@@ -1,9 +1,9 @@
 // ===== Elementos del DOM =====
-const botonAgregar = document.querySelector('#agregar');
 const botonBorrar = document.querySelector('#borrar');
 const listaTareas = document.querySelector('#lista-tareas');
 const inputTarea = document.querySelector('#nueva-tarea');
 const aviso = document.querySelector('#aviso');
+const formularioTarea = document.querySelector('#form-tarea');
 
 // ===== Estado =====
 
@@ -11,7 +11,8 @@ const aviso = document.querySelector('#aviso');
 
 // ===== Funciones =====
 
-function agregarTarea(){
+function agregarTarea(evento){
+    evento.preventDefault();
     const textoTareaNueva = inputTarea.value.trim();
     if(textoTareaNueva === ''){
         aviso.textContent = 'No puedes añadir tareas vacías.';
@@ -34,5 +35,5 @@ function borrarTodo(){
 }
 
 // ===== Eventos =====
-botonAgregar.addEventListener("click", agregarTarea);
+formularioTarea.addEventListener("submit", agregarTarea);
 botonBorrar.addEventListener("click", borrarTodo);
