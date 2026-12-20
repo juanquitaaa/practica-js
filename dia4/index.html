@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mis tareas</title>
+    <title>Mis tareas</title><style>
+        .completada { text-decoration: line-through; opacity: 0.6; }
+    </style>
 </head>
 <body>
 
@@ -25,8 +27,11 @@
     </form>
 
     <button type="button" id="borrar"> Borrar todo </button>
+    <button type="button" id="borrar-completadas">Borrar completadas</button>
 
     <ul id="lista-tareas"></ul>
+
+    <p id="contador-pendientes"></p>
 
     <script src="app.js"></script>
 
