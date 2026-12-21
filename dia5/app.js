@@ -3,10 +3,18 @@ const formularioBuscar = document.querySelector('#form-pokemon');
 const inputNombre = document.querySelector('#nombre-pokemon');
 const estado = document.querySelector('#estado');
 const resultado = document.querySelector('#resultado');
+const botonBuscar = document.querySelector('#buscar');
+const botonAleatorio = document.querySelector('#aleatorio');
 
 // ===== Funciones =====
-async function obtenerPokemon(nombre){
-    const respuesta = await fetch(`https://pokeapi.co/api/v2/pokemon/${nombre}`);
+function enteroAleatorio(min, max) {
+    min = Math.ceil(min);
+    max = Math.floor(max);
+    return Math.floor(Math.random() * (max - min) + min);
+}
+
+async function obtenerPokemon(nombreOId){
+    const respuesta = await fetch(`https://pokeapi.co/api/v2/pokemon/${nombreOId}`);
     if(respuesta.ok){
         const datos = await respuesta.json();
         return datos;
@@ -15,17 +23,27 @@ async function obtenerPokemon(nombre){
     }
 }
 
-async function buscarPokemon(evento){
-    evento.preventDefault();
+async function cargarPokemon(nombreOId){
+    botonBuscar.disabled = true;
+    botonAleatorio.disabled = true;
     estado.textContent = "Cargando...";
-    const nombre = inputNombre.value.trim().toLowerCase();
     try {
-        const datos = await obtenerPokemon(nombre);
+        const datos = await obtenerPokemon(nombreOId);
         estado.textContent = "";
         mostrarPokemon(datos);
     } catch (error){
         estado.textContent = error.message;
+        resultado.replaceChildren();
+    } finally {
+        botonBuscar.disabled = false;
+        botonAleatorio.disabled = false;
     }
+}
+
+function buscarPokemon(evento){
+    evento.preventDefault();
+    const nombre = inputNombre.value.trim().toLowerCase();
+    cargarPokemon(nombre);
 }
 
 function mostrarPokemon(datos){
@@ -51,3 +69,4 @@ function mostrarPokemon(datos){
 
 // ===== Eventos =====
 formularioBuscar.addEventListener("submit", buscarPokemon);
+botonAleatorio.addEventListener("click", () => cargarPokemon(enteroAleatorio(1,1026)));
