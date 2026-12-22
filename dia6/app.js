@@ -6,11 +6,35 @@ const resultado = document.querySelector('#resultado');
 const botonBuscar = document.querySelector('#buscar');
 const botonAleatorio = document.querySelector('#aleatorio');
 const listaEquipo = document.querySelector('#equipo');
+const contadorEquipo = document.querySelector('#contador-equipo');
+
+// ===== Constantes =====
+const TAMANO_MAXIMO_EQUIPO = 6;
 
 // ===== Estado =====
-equipo = [];
+let equipo = cargarEquipoGuardado();
+let botonAgregarPokemon = null;
+let idPokemonMostrado = null;
 
 // ===== Funciones =====
+function cargarEquipoGuardado(){
+    const itemEquipo = localStorage.getItem('equipo');
+
+    if(itemEquipo === null){
+        return [];
+    }
+
+    try{
+        const equipoCargado = JSON.parse(itemEquipo);
+        return Array.isArray(equipoCargado) ? equipoCargado : [];
+    } catch(error){
+        idPokemonMostrado = null;
+        botonAgregarPokemon = null;
+        console.warn(error.message);
+        return [];
+    }
+}
+
 function enteroAleatorio(min, max) {
     min = Math.ceil(min);
     max = Math.floor(max);
@@ -50,21 +74,56 @@ function buscarPokemon(evento){
     cargarPokemon(nombre);
 }
 
+function actualizarBotonAgregar(){
+
+    if(botonAgregarPokemon === null){
+        return;
+    }
+
+    const equipoLleno = equipo.length >= TAMANO_MAXIMO_EQUIPO;
+    const yaEstaEnEquipo = equipo.some(pokemon => pokemon.id === idPokemonMostrado);
+
+    botonAgregarPokemon.disabled = equipoLleno || yaEstaEnEquipo;
+
+}
+
+function actualizarEquipo(nuevoEquipo){
+    equipo = nuevoEquipo;
+    localStorage.setItem('equipo', JSON.stringify(equipo));
+    actualizarBotonAgregar();
+    renderizarEquipo();
+}
+
+function quitarPokemon(id){
+    actualizarEquipo(equipo.filter(pokemon => pokemon.id!==id));
+}
+
 function renderizarEquipo(){
 
     listaEquipo.replaceChildren();
+
+    if(equipo.length >= 1){
+        contadorEquipo.textContent = `Tamaño de equipo: (${equipo.length}/${TAMANO_MAXIMO_EQUIPO})`;
+    } else {
+        contadorEquipo.textContent = '';
+    }
 
     for(const pokemon of equipo){
 
         const elementoPokemon = document.createElement('li');
         const elementoNombrePokemon = document.createElement('h3');
         const elementoImagenPokemon = document.createElement('img');
+        const botonQuitarPokemon = document.createElement('button');
 
         elementoNombrePokemon.textContent = pokemon.nombre;
         elementoImagenPokemon.src = pokemon.imagen;
         elementoImagenPokemon.alt = pokemon.nombre;
+        botonQuitarPokemon.textContent = "Quitar";
+        botonQuitarPokemon.type = "button";
 
-        elementoPokemon.append(elementoNombrePokemon, elementoImagenPokemon);
+        botonQuitarPokemon.addEventListener("click", () => quitarPokemon(pokemon.id));
+
+        elementoPokemon.append(elementoNombrePokemon, elementoImagenPokemon, botonQuitarPokemon);
         listaEquipo.append(elementoPokemon);
 
     }
@@ -72,13 +131,26 @@ function renderizarEquipo(){
 }
 
 function agregarAlEquipo(datos){
+
+    if(equipo.length >= TAMANO_MAXIMO_EQUIPO){
+        estado.textContent = "El equipo ya está completo.";
+        return;
+    }
+
     const pokemonNuevo = {
         id: datos.id,
         nombre: datos.name,
         imagen: datos.sprites.front_default
     };
-    equipo = [...equipo, pokemonNuevo];
-    renderizarEquipo();
+
+    if(equipo.some(elemento => elemento.id === pokemonNuevo.id)){
+        estado.textContent = `${pokemonNuevo.nombre} ya está en el equipo.`;
+        return;
+    }
+    
+    estado.textContent = '';
+    actualizarEquipo([...equipo, pokemonNuevo]);
+     
 }
 
 function mostrarPokemon(datos){
@@ -102,7 +174,12 @@ function mostrarPokemon(datos){
     botonAgregar.textContent = 'Agregar al equipo';
     botonAgregar.addEventListener("click", () => agregarAlEquipo(datos));
 
+    botonAgregarPokemon = botonAgregar; 
+    idPokemonMostrado = datos.id;
+
     resultado.append(elementoNombre, elementoImagen, elementoTipos, elementoAltura, elementoPeso, botonAgregar);
+
+    actualizarBotonAgregar();
 
 }
 
