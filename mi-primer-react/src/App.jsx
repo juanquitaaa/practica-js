@@ -1,5 +1,8 @@
 import TarjetaPokemon from "./components/TarjetaPokemon.jsx";
 import Seccion from "./components/Seccion.jsx";
+import BotonSaludo from "./components/BotonSaludo.jsx";
+import Contador from "./components/Contador.jsx";
+import MostrarOcultar from "./components/MostrarOcultar.jsx";
 
 const persona = {
   nombre: 'Juanca',
@@ -25,6 +28,11 @@ function App() {
       <p style={{ backgroundColor: 'red', color: 'white' }}>Tengo estilo</p>
         
       <Saludo/>
+      <BotonSaludo mensaje='hola'/>
+      <BotonSaludo mensaje='saludo'/>
+      <Contador/>
+      <Contador inicial={10}/>
+      <MostrarOcultar/>
 
       <Seccion titulo="Mi equipo">
         <TarjetaPokemon
