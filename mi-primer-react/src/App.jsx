@@ -3,6 +3,14 @@ import Seccion from "./components/Seccion.jsx";
 import BotonSaludo from "./components/BotonSaludo.jsx";
 import Contador from "./components/Contador.jsx";
 import MostrarOcultar from "./components/MostrarOcultar.jsx";
+import ListaPokemon from "./components/ListaPokemon.jsx";
+
+const miEquipo = [
+  { id: 25, nombre: "Pikachu", tipos: ["eléctrico"] },
+  { id: 1, nombre: "Bulbasaur", tipos: ["planta", "veneno"] },
+  { id: 6, nombre: "Charizard", tipos: ["fuego", "volador"] },
+  { id: 94, nombre: "Gengar", tipos: ["fantasma", "veneno"] },
+];
 
 const persona = {
   nombre: 'Juanca',
@@ -35,22 +43,18 @@ function App() {
       <MostrarOcultar/>
 
       <Seccion titulo="Mi equipo">
-        <TarjetaPokemon
-          nombre='Pikachu'
-          id={25}
-          tipos={['electrico']}
-        />
-        <TarjetaPokemon
-          nombre='Bulbasaur'
-          id={1}
-          tipos={['planta', 'veneno']}
-        />
-        <TarjetaPokemon
-          nombre='Charizard'
-          id={6}
-          tipos={['fuego', 'volador']}
-        />
+        {miEquipo.map(pokemon => 
+          <TarjetaPokemon 
+            key={pokemon.id} 
+            nombre={pokemon.nombre} 
+            id={pokemon.id} 
+            tipos={pokemon.tipos}
+          />
+        )}
       </Seccion>
+
+      <ListaPokemon/>
+
     </>
   );
 }
