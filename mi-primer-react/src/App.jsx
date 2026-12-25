@@ -5,6 +5,7 @@ import Contador from "./components/Contador.jsx";
 import MostrarOcultar from "./components/MostrarOcultar.jsx";
 import ListaPokemon from "./components/ListaPokemon.jsx";
 import Equipo from "./components/Equipo.jsx";
+import Entrenador from "./components/Entrenador.jsx";
 
 const miEquipo = [
   { id: 25, nombre: "Pikachu", tipos: ["eléctrico"] },
@@ -52,6 +53,8 @@ function App() {
       </Seccion>
 
       <ListaPokemon/>
+
+      <Entrenador/>
 
       <Equipo/>
 
