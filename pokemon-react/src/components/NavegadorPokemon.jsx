@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-
-const ULTIMO_ID = 1025;
+import { obtenerPokemon, ULTIMO_ID } from '../api/pokeapi';
+import DetallePokemon from './DetallePokemon';
 
 export default function NavegadorPokemon(){
 
@@ -17,9 +17,7 @@ export default function NavegadorPokemon(){
             try{
                 setCargando(true);
                 setError(null);
-                const respuesta = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`);
-                if(!respuesta.ok) { throw new Error("No se pudo obtener el pokemon"); }
-                const datos = await respuesta.json();
+                const datos = await obtenerPokemon(id);
                 if(!ignorar){
                     setPokemon(datos);
                 }
@@ -58,10 +56,7 @@ export default function NavegadorPokemon(){
         contenido = <p>{error}</p>;
     } else {
         contenido = (
-        <>
-            <h2>{`#${id} ${pokemon.name}`}</h2>
-            <img src={pokemon.sprites.front_default} alt={pokemon.name}/>
-        </>
+            <DetallePokemon pokemon={pokemon}/>
         );
     }
 
