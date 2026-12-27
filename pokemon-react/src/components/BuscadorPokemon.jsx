@@ -6,12 +6,15 @@ function enteroAleatorio(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
+const TAMANO_HISTORIAL = 5;
+
 export default function BuscadorPokemon(){
 
     const [texto, setTexto] = useState('');
     const [pokemon, setPokemon] = useState(null);
     const [cargando, setCargando] = useState(false);
     const [error, setError] = useState(null);
+    const [historial, setHistorial] = useState([]);
 
     async function buscar(nombreOId){
         setCargando(true);
@@ -20,6 +23,17 @@ export default function BuscadorPokemon(){
         try{
             const datos = await obtenerPokemon(nombreOId);
             setPokemon(datos);
+            if(historial.some(nombrePokemon => nombrePokemon===datos.name)){
+                const preHistorialNuevo = historial.filter(nombrePokemon => nombrePokemon!==datos.name);
+                setHistorial([datos.name, ...preHistorialNuevo]);
+                return;
+            }
+            if(historial.length >= TAMANO_HISTORIAL){
+                const historialSinUltimo = historial.slice(0,-1);
+                setHistorial([datos.name, ...historialSinUltimo]);
+            } else {
+                setHistorial([datos.name, ...historial]);
+            }
         } catch(error) {
             setError(error.message);
             setPokemon(null);
@@ -64,6 +78,15 @@ export default function BuscadorPokemon(){
                 <button type='submit' disabled={cargando}>Buscar</button>
                 <button type='button' onClick={()=>buscar(enteroAleatorio(1, ULTIMO_ID))} disabled={cargando}>Aleatorio</button>
             </form>
+            {historial.length > 0 && 
+                (<div>
+                    <h3>Búsquedas recientes</h3>
+                    {historial.map(nombrePokemon => 
+                        <button type='button' onClick={()=>buscar(nombrePokemon)} disabled={cargando} key={nombrePokemon}>{nombrePokemon}</button>
+                    )}
+                    <button type='button' onClick={() => setHistorial([])}>Limpiar historial</button>
+                </div>)
+            }         
             {contenido}
         </>
     );
