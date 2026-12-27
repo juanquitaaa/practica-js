@@ -1,27 +1,26 @@
-import { useState } from 'react';
-import { useEffect } from 'react';
-import './App.css'
-import NavegadorPokemon from './components/NavegadorPokemon';
-import BuscadorPokemon from './components/BuscadorPokemon';
+import { Routes, Route, NavLink } from 'react-router';
+import './App.css';
+import PaginaBuscador from './pages/PaginaBuscador';
+import PaginaEquipo from './pages/PaginaEquipo';
+import PaginaPokedex from './pages/PaginaPokedex';
+import PaginaNoEncontrada from './pages/PaginaNoEncontrada'
 
 function App() {
-  const [cuenta, setCuenta] = useState(0);
-
-  useEffect(()=>{
-   document.title = `Clics: ${cuenta}`; 
-   console.log('Efecto ejecutado');
-  }, [cuenta])
-
-  function handleSuma(){
-    setCuenta(cuenta+1);
-  }
 
   return (
     <>
-      <h1>Pokemon</h1>
-      <button type='button' onClick={handleSuma}>Suma</button> 
-      <NavegadorPokemon/>
-      <BuscadorPokemon/>
+      <h1>Mi equipo pokémon</h1>
+      <nav>
+        <NavLink to='/'>Buscador</NavLink>
+        <NavLink to='/equipo'>Mi equipo</NavLink>
+        <NavLink to='/pokedex'>Pokedex</NavLink>
+      </nav>
+      <Routes>
+        <Route path="/" element={<PaginaBuscador/>} />
+        <Route path="/equipo" element={<PaginaEquipo/>} />
+        <Route path="/pokedex" element={<PaginaPokedex/>} />
+        <Route path='*' element={<PaginaNoEncontrada/>} />
+      </Routes>
     </>
   );
 }
