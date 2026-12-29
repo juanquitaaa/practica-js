@@ -6,6 +6,7 @@ import PaginaBuscador from './pages/PaginaBuscador';
 import PaginaEquipo from './pages/PaginaEquipo';
 import PaginaPokedex from './pages/PaginaPokedex';
 import PaginaNoEncontrada from './pages/PaginaNoEncontrada'
+import PaginaDetallePokemon from './pages/PaginaDetallePokemon';
 
 const CLAVE_EQUIPO = 'equipo-pokemon';
 
@@ -66,6 +67,7 @@ function App() {
         <Route path="/equipo" element={<PaginaEquipo equipo={equipo} onQuitar={handleQuitar}/>} />
         <Route path="/pokedex" element={<PaginaPokedex/>} />
         <Route path='*' element={<PaginaNoEncontrada/>} />
+        <Route path="/pokemon/:nombre" element={<PaginaDetallePokemon equipo={equipo} onAgregar={handleAgregar}/>} />
       </Routes>
     </>
   );

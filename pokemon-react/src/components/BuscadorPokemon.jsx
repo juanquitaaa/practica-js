@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { obtenerPokemon, ULTIMO_ID } from '../api/pokeapi';
-import { TAMANO_MAXIMO_EQUIPO } from '../constantes';
+import BotonAgregarEquipo from './BotonAgregarEquipo';
 import DetallePokemon from './DetallePokemon';
 
 function enteroAleatorio(min, max) {
@@ -64,24 +64,10 @@ export default function BuscadorPokemon({equipo, onAgregar}){
     } else if (error) {
         contenido = <p>{error}</p>;
     } else if(pokemon){
-
-        const estaEnEquipo = equipo.some(pokemonEquipo => pokemonEquipo.id === pokemon.id);
-        const equipoLleno = equipo.length >= TAMANO_MAXIMO_EQUIPO;
-
-        let mensajeBoton = '';
-
-        if(estaEnEquipo){
-            mensajeBoton = 'Ya está en el equipo';
-        } else if(equipoLleno){
-            mensajeBoton = 'El equipo está lleno';
-        } else {
-            mensajeBoton = 'Agregar al equipo';
-        }
-
         contenido = (
             <>
                 <DetallePokemon pokemon={pokemon}/>
-                <button type='button' onClick={()=>onAgregar(pokemon)} disabled={estaEnEquipo||equipoLleno}>{mensajeBoton}</button>
+                <BotonAgregarEquipo equipo={equipo} pokemon={pokemon} onAgregar={onAgregar}/>
             </>
         );      
     }
