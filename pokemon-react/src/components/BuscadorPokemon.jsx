@@ -86,10 +86,12 @@ export default function BuscadorPokemon({equipo, onAgregar}){
             {historial.length > 0 && 
                 (<div>
                     <h3>Búsquedas recientes</h3>
-                    {historial.map(nombrePokemon => 
-                        <button type='button' onClick={()=>buscar(nombrePokemon)} disabled={cargando} key={nombrePokemon}>{nombrePokemon}</button>
-                    )}
-                    <button type='button' onClick={() => setHistorial([])}>Limpiar historial</button>
+                    <div className="botones">
+                        {historial.map(nombrePokemon => 
+                            <button type='button' onClick={()=>buscar(nombrePokemon)} disabled={cargando} key={nombrePokemon}>{nombrePokemon}</button>
+                        )}
+                        <button type='button' onClick={() => setHistorial([])}>Limpiar historial</button>
+                    </div>
                 </div>)
             }         
             {contenido}

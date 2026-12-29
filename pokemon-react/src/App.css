@@ -1,9 +1,202 @@
+/* ===== Menú ===== */
 nav {
+  display: flex;               /* pone a los hijos en FILA */
+  flex-wrap: wrap;             /* si no caben, pasan a la línea siguiente */
+  gap: 8px;                    /* espacio ENTRE los hijos */
+  margin-bottom: 24px;         /* espacio EXTERIOR, debajo */
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--color-borde); /* grosor estilo color */
+}
+
+nav a {
+  padding: 6px 14px;
+  border-radius: 999px;        /* número enorme = forma de "píldora" */
+  text-decoration: none;       /* quita el subrayado */
+  color: var(--color-texto);
+  font-weight: 500;            /* grosor de la letra: 400 normal, 700 negrita */
+}
+
+/* :hover = cuando el mouse está encima */
+nav a:hover {
+  background-color: var(--color-borde);
+}
+
+/* La clase que agrega NavLink solo */
+nav a.active {
+  background-color: var(--color-primario);
+  color: white;
+}
+
+/* ===== Botones ===== */
+button {
+  font: inherit;               /* los botones NO heredan la fuente por defecto; así sí */
+  padding: 8px 16px;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--color-primario);
+  color: white;
+  cursor: pointer;             /* la manito al pasar el mouse */
+  transition: background-color 0.2s, transform 0.1s; /* los cambios se animan en vez de ser instantáneos */
+}
+
+/* :not(:disabled) = solo si NO está deshabilitado */
+button:hover:not(:disabled) {
+  background-color: var(--color-primario-oscuro);
+}
+
+/* :active = mientras lo estás presionando */
+button:active:not(:disabled) {
+  transform: scale(0.97);      /* se achica un poquito: sensación de "clic" */
+}
+
+button:disabled {
+  opacity: 0.5;                /* 0 = invisible, 1 = normal */
+  cursor: not-allowed;
+}
+
+/* :focus-visible = cuando llegas con el TECLADO (Tab). Nunca lo quites: es accesibilidad */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid #3b82f6;
+  outline-offset: 2px;         /* separa el contorno del elemento */
+}
+
+/* Un grupo de botones (tipos, historial) */
+.botones {
   display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+/* ===== Formulario ===== */
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+input {
+  font: inherit;
+  flex: 1;                     /* dentro de un flex: ocupa TODO el espacio que sobre */
+  min-width: 0;                /* permite que se achique en pantallas chicas */
+  padding: 8px 14px;
+  border: 1px solid var(--color-borde);
+  border-radius: 999px;
+}
+
+/* ===== Tarjetas (detalle y miembros del equipo) ===== */
+.tarjeta {
+  background-color: var(--color-tarjeta);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 16px;
+  text-align: center;          /* centra el texto y los elementos en línea, como las imágenes */
+}
+
+.tarjeta h2,
+.tarjeta h3 {
+  text-transform: capitalize;  /* "pikachu" → "Pikachu", sin tocar los datos */
+}
+
+.tarjeta img {
+  width: 120px;
+  height: 120px;
+  image-rendering: pixelated;  /* agranda el sprite sin que se vea borroso: pixel art nítido */
+}
+
+.tarjeta a {
+  display: block;              /* un enlace normalmente va "en línea"; en bloque, ocupa su propia línea */
+  margin: 8px 0;
+}
+
+/* ===== Listas en grilla ===== */
+.lista-equipo,
+.lista-pokedex {
+  list-style: none;            /* quita los puntos de la lista */
+  padding: 0;
+  margin: 0;
+  display: grid;               /* grilla: filas Y columnas */
   gap: 16px;
 }
 
-.active {
-  font-weight: bold;
-  text-decoration: underline;
+/* Columnas automáticas: tantas como quepan, de mínimo 200px; el espacio que sobra se reparte (1fr) */
+.lista-equipo {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.lista-pokedex {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.lista-pokedex a {
+  display: block;              /* para que todo el rectángulo sea clickeable */
+  padding: 8px 12px;
+  background-color: var(--color-tarjeta);
+  border-radius: 8px;
+  box-shadow: var(--sombra);
+  color: var(--color-texto);
+  text-decoration: none;
+  text-transform: capitalize;
+  transition: transform 0.15s;
+}
+
+.lista-pokedex a:hover {
+  transform: translateY(-2px); /* sube 2px: efecto de "levantarse" */
+  color: var(--color-primario);
+}
+
+/* ===== Etiquetas de tipo ===== */
+.tipos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;     /* centra en el eje PRINCIPAL (horizontal, en una fila) */
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.tipo {
+  padding: 2px 10px;
+  border-radius: 999px;
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;   /* todo en mayúsculas */
+  letter-spacing: 0.05em;      /* separa un poco las letras */
+  background-color: #888;      /* color por defecto, si el tipo no tiene uno abajo */
+}
+
+/* Un color por tipo: la clase se arma con el nombre que viene de la API */
+.tipo-normal   { background-color: #a8a878; }
+.tipo-fire     { background-color: #f08030; }
+.tipo-water    { background-color: #6890f0; }
+.tipo-grass    { background-color: #78c850; }
+.tipo-electric { background-color: #f8d030; }
+.tipo-ice      { background-color: #98d8d8; }
+.tipo-fighting { background-color: #c03028; }
+.tipo-poison   { background-color: #a040a0; }
+.tipo-ground   { background-color: #e0c068; }
+.tipo-flying   { background-color: #a890f0; }
+.tipo-psychic  { background-color: #f85888; }
+.tipo-bug      { background-color: #a8b820; }
+.tipo-rock     { background-color: #b8a038; }
+.tipo-ghost    { background-color: #705898; }
+.tipo-dragon   { background-color: #7038f8; }
+.tipo-dark     { background-color: #705848; }
+.tipo-steel    { background-color: #b8b8d0; }
+.tipo-fairy    { background-color: #ee99ac; }
+
+/* ===== Pantallas chicas (celular) ===== */
+/* Estas reglas SOLO se aplican si la pantalla mide 600px o menos */
+@media (max-width: 600px) {
+  #root {
+    padding: 16px 12px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
 }

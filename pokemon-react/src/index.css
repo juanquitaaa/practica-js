@@ -1,0 +1,51 @@
+/* ===== Variables: valores que se reutilizan en todo el CSS ===== */
+/* :root es la raíz del documento. Las variables (--nombre) se leen con var(--nombre). */
+:root {
+  --color-primario: #e3350d;   /* rojo Pokédex */
+  --color-primario-oscuro: #b92a0a;
+  --color-fondo: #f4f4f6;
+  --color-tarjeta: #ffffff;
+  --color-texto: #1f2937;
+  --color-borde: #e5e7eb;
+  --radio: 12px;               /* bordes redondeados */
+  --sombra: 0 2px 8px rgba(0, 0, 0, 0.08); /* x y difuminado color */
+
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif; /* la fuente del sistema; si no existe, la siguiente */
+  line-height: 1.5;            /* alto de línea: 1.5 veces el tamaño de la letra */
+  color: var(--color-texto);   /* color del TEXTO */
+  background-color: var(--color-fondo); /* color del FONDO */
+}
+
+/* El ancho de un elemento incluye su padding y su borde (si no, los suma y se descuadra todo) */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;                   /* el navegador le pone 8px por defecto */
+}
+
+/* #root es el div donde React dibuja la app (míralo en index.html) */
+#root {
+  max-width: 960px;            /* en pantallas anchas no crece más que esto */
+  margin: 0 auto;              /* 0 arriba/abajo, "auto" a los lados = centrado */
+  padding: 24px 16px;          /* espacio INTERIOR: 24px arriba/abajo, 16px a los lados */
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.2;
+  margin: 0 0 12px;            /* arriba, lados, abajo: solo espacio debajo */
+}
+
+h1 {
+  font-size: 2rem;             /* rem = relativo al tamaño de letra base (normalmente 16px), o sea 32px */
+  color: var(--color-primario);
+}
+
+a {
+  color: var(--color-primario);
+}
+
+img {
+  max-width: 100%;             /* una imagen nunca se sale de su contenedor */
+}

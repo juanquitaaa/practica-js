@@ -13,7 +13,7 @@ export default function PaginaEquipo({equipo, onQuitar}){
                     </>
 
     if(equipo.length>0){
-        contenido = <ul>{equipo.map(pokemon => <MiembroPokemon pokemon={pokemon} onQuitar={onQuitar} key={pokemon.id}/>)}</ul>;
+        contenido = <ul className="lista-equipo">{equipo.map(pokemon => <MiembroPokemon pokemon={pokemon} onQuitar={onQuitar} key={pokemon.id}/>)}</ul>;
     }
 
     return (

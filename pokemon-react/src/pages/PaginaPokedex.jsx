@@ -79,7 +79,7 @@ export default function PaginaPokedex(){
         contenido = 
         <>
             <h4>{nombres.length} Pokemon de tipo {tipoSeleccionado.etiqueta}</h4>
-            <ul>
+            <ul className='lista-pokedex'>
                 {nombresOrdenados.map(nombre => 
                     <li key={nombre}>
                         <Link to={`/pokemon/${nombre}`}>{nombre}</Link>
